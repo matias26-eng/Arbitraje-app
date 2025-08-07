@@ -1,0 +1,43 @@
+import streamlit as st
+
+st.set_page_config(page_title="Calculadora de Arbitraje", layout="centered")
+
+st.title("📈 Calculadora de Arbitraje Cripto / Acciones")
+st.markdown("Compara precios entre plataformas y encontrá la mejor oportunidad de compra y venta.")
+
+# Entrada de precios
+st.header("Precios actuales")
+
+col1, col2 = st.columns(2)
+with col1:
+    precio_compra_binance = st.number_input("Precio de compra en Binance (ARS)", min_value=0.0, step=1.0, format="%.2f")
+    precio_venta_lemon = st.number_input("Precio de venta en Lemon (ARS)", min_value=0.0, step=1.0, format="%.2f")
+
+with col2:
+    precio_compra_iol = st.number_input("Precio de compra en IOL (USD MEP)", min_value=0.0, step=1.0, format="%.2f")
+    precio_venta_iol = st.number_input("Precio de venta en IOL (USD CCL)", min_value=0.0, step=1.0, format="%.2f")
+
+# Inversión base
+st.subheader("Monto a invertir (ARS)")
+monto_ars = st.number_input("Ingresá el monto", min_value=0.0, step=1000.0, format="%.2f")
+
+# Cálculos
+if monto_ars > 0:
+    st.header("🔍 Resultados")
+
+    # Arbitraje Binance -> Lemon
+    if precio_compra_binance > 0 and precio_venta_lemon > 0:
+        cripto_compradas = monto_ars / precio_compra_binance
+        ganancia_ars = (cripto_compradas * precio_venta_lemon) - monto_ars
+        st.subheader("💰 Binance → Lemon")
+        st.write(f"Ganancia estimada: **${ganancia_ars:,.2f} ARS**")
+
+    # Arbitraje IOL (MEP -> CCL)
+    if precio_compra_iol > 0 and precio_venta_iol > 0:
+        usd_mep = monto_ars / precio_compra_iol
+        ganancia_iol = (usd_mep * precio_venta_iol) - monto_ars
+        st.subheader("💸 IOL (MEP → CCL)")
+        st.write(f"Ganancia estimada: **${ganancia_iol:,.2f} ARS**")
+
+st.markdown("---")
+st.caption("Creado por Matías Rojas con ayuda de ChatGPT 🤖")
